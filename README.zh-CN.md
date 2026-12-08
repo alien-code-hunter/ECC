@@ -3,8 +3,8 @@
 [![Stars](https://img.shields.io/github/stars/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/stargazers)
 [![Forks](https://img.shields.io/github/forks/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/network/members)
 [![Contributors](https://img.shields.io/github/contributors/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/graphs/contributors)
-[![npm ecc-universal](https://img.shields.io/npm/dw/ecc-universal?label=ecc-universal%20weekly%20downloads&logo=npm)](https://www.npmjs.com/package/ecc-universal)
-[![npm ecc-agentshield](https://img.shields.io/npm/dw/ecc-agentshield?label=ecc-agentshield%20weekly%20downloads&logo=npm)](https://www.npmjs.com/package/ecc-agentshield)
+[![npm ecc-universal](<https://img.shields.io/npm/dw/ecc-universal?label=ecc-universal%20weekly%20downloads&logo=npm>)](https://www.npmjs.com/package/ecc-universal)
+[![npm ecc-agentshield](<https://img.shields.io/npm/dw/ecc-agentshield?label=ecc-agentshield%20weekly%20downloads&logo=npm>)](https://www.npmjs.com/package/ecc-agentshield)
 [![GitHub App Install](https://img.shields.io/endpoint?url=https%3A%2F%2Fapi.ecc.tools%2Fbadge%2Finstalls&logo=github)](https://github.com/marketplace/ecc-tools)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Shell](https://img.shields.io/badge/-Shell-4EAA25?logo=gnu-bash&logoColor=white)
@@ -21,15 +21,9 @@
 
 <div align="center">
 
-**Language / 语言 / 語言 / Dil / Язык / Ngôn ngữ**
-
-[**English**](README.md) | [Português (Brasil)](docs/pt-BR/README.md) | [简体中文](README.zh-CN.md) | [繁體中文](docs/zh-TW/README.md) | [日本語](docs/ja-JP/README.md) | [한국어](docs/ko-KR/README.md) | [Türkçe](docs/tr/README.md) | [Русский](docs/ru/README.md) | [Tiếng Việt](docs/vi-VN/README.md) | [ไทย](docs/th/README.md) | [Deutsch](docs/de-DE/README.md)
-
-</div>
-
 ---
 
-**来自 Anthropic 黑客马拉松获胜者的完整 Claude Code 配置集合。**
+**来自 Anthropic 黑客马拉松获胜者的完整 Claude Code 配置集合.**
 
 不止是配置文件，而是一整套完整系统：技能体系、本能行为、记忆优化、持续学习、安全扫描，以及研究优先的开发模式。
 包含可直接用于生产环境的智能体、技能模块、钩子、规则、MCP 配置，以及兼容传统命令的适配层——所有内容均经过 10 个多月高强度日常使用与真实产品开发迭代打磨而成。
@@ -67,14 +61,14 @@
 </tr>
 </table>
 
-| 主题 | 你将学到什么 |
-|-------|-------------------|
-| Token 优化 | 模型选择、系统提示精简、后台进程 |
-| 内存持久化 | 自动跨会话保存/加载上下文的钩子 |
-| 持续学习 | 从会话中自动提取模式到可重用的技能 |
-| 验证循环 | 检查点 vs 持续评估、评分器类型、pass@k 指标 |
-| 并行化 | Git worktrees、级联方法、何时扩展实例 |
-| 子代理编排 | 上下文问题、迭代检索模式 |
+| 主题       | 你将学到什么                                |
+| ---------- | ------------------------------------------- |
+| Token 优化 | 模型选择、系统提示精简、后台进程            |
+| 内存持久化 | 自动跨会话保存/加载上下文的钩子             |
+| 持续学习   | 从会话中自动提取模式到可重用的技能          |
+| 验证循环   | 检查点 vs 持续评估、评分器类型、pass@k 指标 |
+| 并行化     | Git worktrees、级联方法、何时扩展实例       |
+| 子代理编排 | 上下文问题、迭代检索模式                    |
 
 ---
 
@@ -207,6 +201,7 @@ Copy-Item -Recurse rules/typescript "$HOME/.claude/rules/"
 > 可通过 `npx ccg-workflow` 完成初始化安装。
 >
 > 该运行时会提供这些命令依赖的关键组件，包括：
+>
 > - `~/.claude/bin/codeagent-wrapper`
 > - `~/.claude/.ccg/prompts/*`
 >
@@ -500,6 +495,7 @@ everything-claude-code/
 ```
 
 两个选项都创建：
+
 - **SKILL.md 文件** - 可直接用于 Claude Code 的技能
 - **直觉集合** - 用于 continuous-learning-v2
 - **模式提取** - 从你的提交历史中学习
@@ -554,19 +550,23 @@ npx ecc-agentshield init
 ## 环境要求
 
 ### Claude Code 命令行版本
+
 **最低版本：v2.1.0 或更高**
 
 由于插件系统处理钩子的机制发生变更，本插件要求 Claude Code CLI 版本不低于 v2.1.0。
 
 查看当前版本：
+
 ```bash
 claude --version
 ```
 
 ### 重要提示：钩子自动加载机制
+
 > 警告：**贡献者请注意**：请勿在 `.claude-plugin/plugin.json` 中添加 `"hooks"` 字段。回归测试已强制禁止该操作。
 
 Claude Code v2.1+ 会**按照约定自动加载**已安装插件中的 `hooks/hooks.json`。若在 `plugin.json` 中显式声明该文件，会触发重复检测错误：
+
 ```
 检测到重复的钩子文件：./hooks/hooks.json 指向已加载的文件
 ```
@@ -669,18 +669,22 @@ cp everything-claude-code/commands/*.md ~/.claude/commands/
 ```
 
 #### 将钩子配置添加到 settings.json
+
 仅适用于手动安装：如果你没有通过 Claude 插件方式安装 ECC，可以将 `hooks/hooks.json` 中的钩子配置复制到你的 `~/.claude/settings.json` 文件中。
 
 如果你是通过 `/plugin install` 安装 ECC，请不要再把这些钩子复制到 `settings.json`。Claude Code v2.1+ 会自动加载插件中的 `hooks/hooks.json`，重复注册会导致重复执行以及 `${CLAUDE_PLUGIN_ROOT}` 无法解析。
 
 #### 配置 MCP 服务
+
 从 `mcp-configs/mcp-servers.json` 中复制需要的 MCP 服务定义，粘贴到官方 Claude Code 配置文件 `~/.claude/settings.json` 中；
 若需要仓库本地的 MCP 访问权限，可粘贴到项目级配置文件 `.mcp.json` 中。
 
 如果你已自行运行 ECC 捆绑的 MCP 服务，设置以下环境变量：
+
 ```bash
 export ECC_DISABLED_MCPS="github,context7,exa,playwright,sequential-thinking,memory"
 ```
+
 ECC 托管的安装程序和 Codex 同步流程将跳过或移除这些服务，避免重复添加。
 
 **重要提示**：将配置中的 `YOUR_*_HERE` 占位符替换为你真实的 API 密钥。
@@ -768,6 +772,7 @@ node tests/hooks/hooks.test.js
 **欢迎并鼓励贡献。**
 
 这个仓库旨在成为社区资源。如果你有：
+
 - 有用的代理或技能
 - 聪明的钩子
 - 更好的 MCP 配置
@@ -800,6 +805,7 @@ node tests/hooks/hooks.test.js
 **关键：** 不要一次启用所有 MCP。如果启用了太多工具，你的 200k 上下文窗口可能会缩小到 70k。
 
 经验法则：
+
 - 配置 20-30 个 MCP
 - 每个项目保持启用少于 10 个
 - 活动工具少于 80 个
@@ -809,6 +815,7 @@ node tests/hooks/hooks.test.js
 ### 定制化
 
 这些配置适用于我的工作流。你应该：
+
 1. 从适合你的开始
 2. 为你的技术栈进行修改
 3. 删除你不使用的
@@ -820,8 +827,8 @@ node tests/hooks/hooks.test.js
 
 基于 Everything Claude Code 构建或受其启发的项目：
 
-| 项目 | 介绍 |
-|------|------|
+| 项目                                    | 介绍                                                                                                                    |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | [EVC](https://github.com/SaigonXIII/evc) | 营销智能体工作区 — 包含 42 条命令，面向内容运营、品牌管控与多渠道发布。[可视化概览](https://saigonxiii.github.io/evc)。 |
 
 如果你用 ECC 做了项目，欢迎提交 PR 添加到这里。
